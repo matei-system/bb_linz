@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BB Beauty Salon Linz | Haare · Nägel · Wimpern · Make-up</title>
+<meta name="description" content="BB Beauty Salon Linz – Premium Beauty Salon für Haare, Nägel, Wimpern & Make-up. 4,6★ Google Bewertung. 4.800+ Instagram Follower. Jetzt Termin buchen: +43 677 61971365">
+<meta name="keywords" content="Beauty Salon Linz, Friseur Linz, Nagelstudio Linz, Wimpern Linz, Make-up Linz, Kosmetik Linz">
+<meta property="og:title" content="BB Beauty Salon Linz">
+<meta property="og:description" content="Premium Beauty Salon in Linz. Haare, Nägel, Wimpern & Make-up auf höchstem Niveau.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"BB Beauty Salon Linz","telephone":"+436776197136","address":{"@type":"PostalAddress","addressLocality":"Linz","addressCountry":"AT"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"46"}}</script>
+
+<style>
+:root {
+  --lime:    #C8F135;
+  --lime-dk: #A8D015;
+  --lime-gl: rgba(200,241,53,0.12);
+  --black:   #080808;
+  --dark:    #111111;
+  --dark2:   #181818;
+  --gray1:   #2A2A2A;
+  --gray2:   #555555;
+  --gray3:   #888888;
+  --gray4:   #CCCCCC;
+  --white:   #FFFFFF;
+  --off:     #F5F5F5;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ════════════════════════
+   CURSOR
+════════════════════════ */
+#cur{
+  position:fixed;width:10px;height:10px;
+  background:var(--lime);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,background .25s;
+  mix-blend-mode:difference;
+}
+#cur-ring{
+  position:fixed;width:40px;height:40px;
+  border:1.5px solid rgba(200,241,53,.45);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .4s cubic-bezier(.25,.46,.45,.94),
+             height .4s cubic-bezier(.25,.46,.45,.94),
+             opacity .3s;
+}
+#cur-ring.big{width:70px;height:70px;opacity:.35;}
+body:hover #cur{opacity:1;}
+
+/* ════════════════════════
+   LOADER
+════════════════════════ */
+#loader{
+  position:fixed;inset:0;background:var(--black);z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#loader.out{opacity:0;visibility:hidden;}
+.ld-logo{
+  font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;
+  letter-spacing:-.04em;color:var(--white);margin-bottom:2.5rem;
+}
+.ld-logo span{color:var(--lime);}
+.ld-bar{width:220px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.ld-fill{height:100%;background:var(--lime);border-radius:2px;animation:ldFill 1.6s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes ldFill{from{width:0}to{width:100%}}
+.ld-txt{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray3);margin-top:1.2rem;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ════════════════════════
+   PROGRESS BAR
+════════════════════════ */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--lime);z-index:9990;width:0;
+  transition:width .1s linear;
+  box-shadow:0 0 8px var(--lime);
+}
+
+/* ════════════════════════
+   NAV
+════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 5vw;
+  transition:all .5s cubic-bezier(.4,0,.2,1);
+}
+nav.scrolled{
+  background:rgba(8,8,8,.88);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:1rem 5vw;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;
+  letter-spacing:-.03em;color:var(--white);text-decoration:none;
+}
+.nav-logo .dot{color:var(--lime);}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none;}
+.nav-links a{
+  font-size:.78rem;font-weight:500;letter-spacing:.06em;
+  color:rgba(255,255,255,.55);text-decoration:none;
+  transition:color .25s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1px;background:var(--lime);
+  transition:width .3s ease;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.6rem 1.4rem;
+  background:var(--lime);color:var(--black);
+  font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;
+  letter-spacing:.04em;border-radius:50px;text-decoration:none;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 20px rgba(200,241,53,.3);
+}
+.nav-cta-btn:hover{background:var(--white);box-shadow:0 0 30px rgba(200,241,53,.5);transform:translateY(-2px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;}
+.ham span{width:22px;height:1.5px;background:var(--white);display:block;transition:.3s;}
+
+/* ════════════════════════
+   HERO
+════════════════════════ */
+.hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;background:var(--black);
+}
+
+/* Animated gradient orbs */
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(120px);
+  pointer-events:none;animation:orbDrift ease-in-out infinite alternate;
+}
+.hero-orb-1{
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(200,241,53,.18) 0%,transparent 70%);
+  top:-100px;right:-100px;
+  animation-duration:8s;
+}
+.hero-orb-2{
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(200,241,53,.1) 0%,transparent 70%);
+  bottom:-50px;left:10%;
+  animation-duration:10s;animation-delay:2s;
+}
+@keyframes orbDrift{
+  from{transform:translate(0,0) scale(1);}
+  to{transform:translate(30px,20px) scale(1.1);}
+}
+
+/* Grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;width:100%;
+  padding:10rem 5vw 7rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+}
+.hero-left{}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid rgba(200,241,53,.3);border-radius:50px;
+  padding:.3rem .9rem;margin-bottom:2rem;
+  background:rgba(200,241,53,.06);
+  opacity:0;animation:fadeUp .8s ease forwards .3s;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);animation:pls 2s ease-in-out infinite;}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(200,241,53,.5)}70%{box-shadow:0 0 0 8px rgba(200,241,53,0)}}
+.badge-txt{font-size:.68rem;font-weight:500;color:var(--lime);letter-spacing:.1em;text-transform:uppercase;}
+
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,6vw,6rem);
+  font-weight:800;line-height:.97;
+  letter-spacing:-.04em;color:var(--white);
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .9s ease forwards .5s;
+}
+.hero-title .lime{color:var(--lime);}
+.hero-title .outline{
+  -webkit-text-stroke:1.5px rgba(255,255,255,.4);
+  color:transparent;
+}
+
+.hero-sub{
+  font-size:1.05rem;font-weight:300;
+  color:rgba(255,255,255,.55);max-width:460px;
+  line-height:1.8;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .9s ease forwards .7s;
+}
+
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s ease forwards .9s;
+}
+.btn-lime{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:1rem 2.2rem;background:var(--lime);color:var(--black);
+  font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;
+  letter-spacing:.03em;border-radius:50px;text-decoration:none;
+  box-shadow:0 0 30px rgba(200,241,53,.35);
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.btn-lime::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.2);
+  transform:translateX(-100%);transition:transform .4s ease;
+}
+.btn-lime:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(200,241,53,.55);}
+.btn-lime:hover::before{transform:translateX(100%);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:1rem 2.2rem;
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);
+  font-family:'Syne',sans-serif;font-size:.88rem;font-weight:500;
+  letter-spacing:.03em;border-radius:50px;text-decoration:none;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime);background:rgba(200,241,53,.05);}
+
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3rem;
+  opacity:0;animation:fadeUp .9s ease forwards 1.1s;
+  flex-wrap:wrap;
+}
+.hero-stat{}
+.hero-stat-val{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  color:var(--white);line-height:1;letter-spacing:-.03em;
+}
+.hero-stat-val .c{color:var(--lime);}
+.hero-stat-label{font-size:.65rem;color:var(--gray3);letter-spacing:.06em;margin-top:3px;}
+
+/* Hero right — image mosaic */
+.hero-right{
+  position:relative;
+  opacity:0;animation:fadeRight 1.2s ease forwards .7s;
+}
+@keyframes fadeRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+.hero-mosaic{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:280px 200px;
+  gap:12px;
+}
+.hm-img{
+  border-radius:16px;overflow:hidden;position:relative;
+  background:var(--dark2);
+}
+.hm-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  display:block;
+}
+.hm-img:hover img{transform:scale(1.06);}
+.hm-img.tall{grid-row:span 2;}
+.hm-img.wide{grid-column:span 2;}
+.hm-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 50%);
+}
+.hm-label{
+  position:absolute;bottom:.9rem;left:1rem;
+  font-size:.65rem;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(255,255,255,.8);
+}
+
+/* Floating badge on mosaic */
+.hero-float-badge{
+  position:absolute;bottom:-1rem;left:-2rem;
+  background:rgba(200,241,53,.1);backdrop-filter:blur(20px);
+  border:1px solid rgba(200,241,53,.25);border-radius:16px;
+  padding:1.2rem 1.6rem;z-index:3;
+  animation:badgeFloat 4s ease-in-out infinite;
+}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hfb-stars{color:var(--lime);font-size:.9rem;letter-spacing:2px;}
+.hfb-val{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);line-height:1;}
+.hfb-label{font-size:.62rem;color:var(--gray3);margin-top:2px;letter-spacing:.05em;}
+
+.hero-scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeUp .8s ease forwards 1.8s;
+}
+.scroll-pill{
+  width:22px;height:36px;border:1.5px solid rgba(255,255,255,.2);
+  border-radius:12px;display:flex;justify-content:center;padding-top:5px;
+}
+.scroll-dot{width:3px;height:8px;background:var(--lime);border-radius:2px;animation:scrollBob 2s ease-in-out infinite;}
+@keyframes scrollBob{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(9px);opacity:.3}}
+.scroll-lbl{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════
+   MARQUEE STRIP
+════════════════════════ */
+.marquee-strip{
+  background:var(--lime);
+  padding:.7rem 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-track{display:inline-flex;animation:mLeft 18s linear infinite;}
+.marquee-track span{
+  font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--black);
+  padding:0 2rem;
+}
+.marquee-track .sep{padding:0;opacity:.4;font-size:1rem;}
+@keyframes mLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════════════════════════
+   SECTIONS COMMON
+════════════════════════ */
+.sec{padding:8rem 5vw;}
+.sec-inner{max-width:1300px;margin:0 auto;}
+.sec-tag{
+  font-size:.62rem;font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--lime);
+  display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;
+}
+.sec-tag::before{content:'';width:22px;height:1.5px;background:var(--lime);}
+.sec-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4.5vw,3.8rem);
+  font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  color:var(--white);margin-bottom:1rem;
+}
+.sec-title em{font-style:normal;color:var(--lime);}
+.sec-body{font-size:.95rem;font-weight:300;color:var(--gray3);max-width:520px;line-height:1.9;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease;}
+.rv.on{opacity:1;transform:none;}
+.rvl{opacity:0;transform:translateX(-22px);transition:opacity .75s ease,transform .75s ease;}
+.rvl.on{opacity:1;transform:none;}
+.rvr{opacity:0;transform:translateX(22px);transition:opacity .75s ease,transform .75s ease;}
+.rvr.on{opacity:1;transform:none;}
+.rvs{opacity:0;transform:scale(.96);transition:opacity .75s ease,transform .75s ease;}
+.rvs.on{opacity:1;transform:none;}
+
+/* ════════════════════════
+   ÜBER UNS
+════════════════════════ */
+.about-sec{background:var(--dark);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.about-img-wrap{position:relative;}
+.about-img-main{
+  border-radius:24px;overflow:hidden;
+  aspect-ratio:4/5;background:var(--dark2);
+  position:relative;
+}
+.about-img-main img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-img-badge{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  background:var(--lime);border-radius:16px;
+  padding:1.4rem 1.6rem;z-index:2;
+  animation:badgeFloat 4s ease-in-out 1s infinite;
+}
+.aib-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--black);line-height:1;}
+.aib-lbl{font-size:.65rem;font-weight:700;color:rgba(0,0,0,.6);letter-spacing:.06em;margin-top:2px;}
+.about-text .sec-body{margin-bottom:2rem;}
+.about-features{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem;}
+.about-features li{
+  display:flex;align-items:center;gap:.9rem;
+  font-size:.88rem;color:rgba(255,255,255,.7);
+}
+.about-features li::before{
+  content:'';width:20px;height:20px;flex-shrink:0;border-radius:50%;
+  background:rgba(200,241,53,.1);border:1px solid rgba(200,241,53,.3);
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%23C8F135' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;
+}
+
+/* ════════════════════════
+   LEISTUNGEN
+════════════════════════ */
+.leistungen-sec{background:var(--black);}
+.l-header{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:4rem;}
+.l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.l-card{
+  background:var(--dark);border:1px solid rgba(255,255,255,.06);
+  border-radius:20px;padding:2.2rem;
+  position:relative;overflow:hidden;
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  cursor:default;
+}
+.l-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,241,53,.06),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.l-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--lime),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.l-card:hover{border-color:rgba(200,241,53,.2);transform:translateY(-6px);box-shadow:0 20px 50px rgba(200,241,53,.08);}
+.l-card:hover::before{opacity:1;}
+.l-card:hover::after{transform:scaleX(1);}
+.l-emoji{font-size:2rem;margin-bottom:1.4rem;display:block;transition:transform .3s;}
+.l-card:hover .l-emoji{transform:scale(1.15) rotate(-5deg);}
+.l-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem;letter-spacing:-.01em;}
+.l-desc{font-size:.82rem;color:var(--gray3);line-height:1.75;}
+.l-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem;}
+.l-tag{
+  font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--lime);background:rgba(200,241,53,.08);
+  border:1px solid rgba(200,241,53,.15);border-radius:50px;
+  padding:.22rem .6rem;
+}
+.l-more{
+  display:inline-flex;align-items:center;gap:.3rem;
+  margin-top:1.2rem;font-size:.75rem;font-weight:600;
+  color:var(--lime);text-decoration:none;
+  transition:gap .3s;
+}
+.l-card:hover .l-more{gap:.6rem;}
+
+/* ════════════════════════
+   GALERIE
+════════════════════════ */
+.galerie-sec{background:var(--dark);padding:8rem 5vw 4rem;}
+.galerie-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:3.5rem;}
+.galerie-grid{
+  columns:4;column-gap:1rem;
+}
+.g-item{
+  break-inside:avoid;margin-bottom:1rem;
+  border-radius:14px;overflow:hidden;
+  position:relative;background:var(--dark2);
+  cursor:pointer;
+}
+.g-item img{
+  width:100%;display:block;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),filter .5s;
+}
+.g-item:hover img{transform:scale(1.05);filter:brightness(1.05);}
+.g-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),transparent 50%);
+  opacity:0;transition:opacity .4s;
+  display:flex;align-items:flex-end;padding:1.2rem;
+}
+.g-item:hover .g-item-overlay{opacity:1;}
+.g-item-label{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);}
+.galerie-more{text-align:center;margin-top:2rem;}
+
+/* ════════════════════════
+   NUMBERS
+════════════════════════ */
+.numbers-sec{
+  background:var(--lime);padding:5rem 5vw;
+}
+.numbers-inner{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(0,0,0,.1);border-radius:20px;overflow:hidden;
+}
+.num-block{
+  background:var(--lime);padding:3rem 2rem;text-align:center;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.num-block::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(0,0,0,.05);opacity:0;transition:opacity .3s;
+}
+.num-block:hover::before{opacity:1;}
+.num-val{
+  font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;
+  color:var(--black);line-height:1;letter-spacing:-.04em;
+}
+.num-label{font-size:.72rem;font-weight:700;color:rgba(0,0,0,.55);letter-spacing:.08em;text-transform:uppercase;margin-top:.4rem;}
+
+/* ════════════════════════
+   BEWERTUNGEN MARQUEE
+════════════════════════ */
+.reviews-sec{background:var(--black);padding:8rem 0;}
+.reviews-header{padding:0 5vw;margin-bottom:4rem;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:2rem;}
+.reviews-score{text-align:right;}
+.reviews-score-big{
+  font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;
+  color:var(--white);line-height:1;letter-spacing:-.04em;
+}
+.reviews-score-stars{color:var(--lime);font-size:1.1rem;letter-spacing:3px;margin:.2rem 0;}
+.reviews-score-sub{font-size:.7rem;color:var(--gray3);letter-spacing:.06em;}
+
+.rev-marquee-wrap{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+  mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+  margin-bottom:1.2rem;
+}
+.rev-track{display:inline-flex;gap:1.2rem;padding:.5rem 0;white-space:nowrap;}
+.rev-track-1{animation:revLeft 42s linear infinite;}
+.rev-track-2{animation:revRight 48s linear infinite;}
+.rev-marquee-wrap:hover .rev-track{animation-play-state:paused;}
+@keyframes revLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes revRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+.rev-card{
+  display:inline-flex;flex-direction:column;
+  width:300px;min-height:150px;
+  background:var(--dark);border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:1.5rem;
+  white-space:normal;vertical-align:top;flex-shrink:0;
+  transition:all .3s;cursor:default;
+}
+.rev-card:hover{border-color:rgba(200,241,53,.25);background:var(--dark2);transform:translateY(-3px);}
+.rev-card.featured{background:rgba(200,241,53,.06);border-color:rgba(200,241,53,.2);}
+.rev-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;}
+.rev-avatar{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;color:var(--black);
+}
+.rev-name{font-size:.84rem;font-weight:600;color:var(--white);}
+.rev-stars{color:var(--lime);font-size:.65rem;letter-spacing:2px;margin-top:2px;}
+.rev-src{
+  margin-left:auto;font-size:.55rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gray2);
+  background:rgba(255,255,255,.06);border-radius:50px;
+  padding:.2rem .55rem;flex-shrink:0;align-self:flex-start;
+}
+.rev-src.g{color:#4285F4;background:rgba(66,133,244,.1);}
+.rev-text{font-size:.82rem;font-style:italic;color:rgba(255,255,255,.6);line-height:1.75;flex:1;}
+
+/* ════════════════════════
+   WHY US TIMELINE
+════════════════════════ */
+.why-sec{background:var(--dark);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.why-timeline{margin-top:2rem;position:relative;padding-left:2rem;}
+.why-timeline::before{
+  content:'';position:absolute;left:.5px;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--lime),transparent);
+}
+.wt-item{
+  position:relative;padding-bottom:2.5rem;padding-left:1.5rem;
+}
+.wt-item:last-child{padding-bottom:0;}
+.wt-dot{
+  position:absolute;left:-2rem;top:.2rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 0 3px rgba(200,241,53,.2);
+  transition:box-shadow .3s;
+}
+.wt-item:hover .wt-dot{box-shadow:0 0 0 6px rgba(200,241,53,.15);}
+.wt-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.wt-body{font-size:.83rem;color:var(--gray3);line-height:1.7;}
+.why-visual{
+  background:var(--black);border-radius:24px;padding:3rem;
+  border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;
+}
+.why-visual::before{
+  content:'';position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,241,53,.08) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.why-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:relative;z-index:1;}
+.ws-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:1.5rem;text-align:center;
+  transition:all .35s;
+}
+.ws-card:hover{background:rgba(200,241,53,.06);border-color:rgba(200,241,53,.2);}
+.ws-num{
+  font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;
+  color:var(--white);line-height:1;letter-spacing:-.03em;
+}
+.ws-num .c{color:var(--lime);}
+.ws-lbl{font-size:.65rem;color:var(--gray3);margin-top:.3rem;letter-spacing:.05em;}
+
+/* ════════════════════════
+   FAQ
+════════════════════════ */
+.faq-sec{background:var(--black);}
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:6rem;align-items:start;}
+.faq-list{margin-top:1rem;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden;}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 0;cursor:none;transition:color .3s;
+}
+.faq-q:hover{color:var(--lime);}
+.faq-q-txt{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;color:var(--white);transition:color .3s;line-height:1.3;}
+.faq-q:hover .faq-q-txt{color:var(--lime);}
+.faq-ico{
+  width:28px;height:28px;flex-shrink:0;
+  background:rgba(200,241,53,.1);border:1px solid rgba(200,241,53,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--lime);font-size:.85rem;font-weight:700;
+  transition:all .3s;
+}
+.faq-item.open .faq-ico{background:var(--lime);color:var(--black);transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,padding .4s ease;
+  font-size:.85rem;color:var(--gray3);line-height:1.8;font-weight:300;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.2rem;}
+
+/* ════════════════════════
+   KONTAKT
+════════════════════════ */
+.kontakt-sec{background:var(--dark);}
+.kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.k-info{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.k-card{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--black);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:1.2rem 1.4rem;
+  text-decoration:none;transition:all .3s;
+}
+.k-card:hover{border-color:rgba(200,241,53,.3);transform:translateX(5px);}
+.k-icon{
+  width:42px;height:42px;flex-shrink:0;
+  background:rgba(200,241,53,.08);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:background .3s;
+}
+.k-card:hover .k-icon{background:rgba(200,241,53,.15);}
+.k-lbl{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);}
+.k-val{font-size:.92rem;font-weight:600;color:var(--white);margin-top:1px;}
+
+.k-form{
+  background:var(--black);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:2.5rem;
+}
+.k-form-title{
+  font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;
+  color:var(--white);margin-bottom:1.5rem;letter-spacing:-.01em;
+}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.f-grp{margin-bottom:1rem;}
+.f-grp label{display:block;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-bottom:.4rem;}
+.f-input{
+  width:100%;padding:.8rem 1rem;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);border-radius:10px;
+  font-family:'Inter',sans-serif;font-size:.88rem;color:var(--white);
+  outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.f-input:focus{border-color:rgba(200,241,53,.4);box-shadow:0 0 0 4px rgba(200,241,53,.06);}
+.f-input::placeholder{color:rgba(255,255,255,.2);}
+textarea.f-input{resize:vertical;min-height:110px;}
+.f-submit{
+  width:100%;padding:.95rem;
+  background:var(--lime);color:var(--black);border:none;border-radius:50px;
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;
+  letter-spacing:.04em;cursor:none;
+  transition:all .3s;box-shadow:0 0 20px rgba(200,241,53,.3);
+}
+.f-submit:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(200,241,53,.5);}
+
+/* ════════════════════════
+   CTA FINAL
+════════════════════════ */
+.cta-sec{
+  background:var(--lime);padding:8rem 5vw;
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-sec::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1400&q=40') center/cover no-repeat;
+  opacity:.06;mix-blend-mode:multiply;
+}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.cta-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1;
+  color:var(--black);margin-bottom:1.2rem;
+}
+.cta-sub{font-size:1rem;color:rgba(0,0,0,.6);margin-bottom:3rem;line-height:1.8;}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-black{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:1rem 2.2rem;background:var(--black);color:var(--lime);
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  border-radius:50px;text-decoration:none;letter-spacing:.03em;
+  transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.btn-black:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.35);}
+.btn-outline-dark{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:1rem 2.2rem;border:2px solid rgba(0,0,0,.3);color:var(--black);
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;
+  border-radius:50px;text-decoration:none;letter-spacing:.03em;
+  transition:all .3s;background:rgba(0,0,0,.06);
+}
+.btn-outline-dark:hover{background:rgba(0,0,0,.12);border-color:var(--black);}
+
+/* ════════════════════════
+   FLOATING BUTTONS
+════════════════════════ */
+.float-wa{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  width:52px;height:52px;border-radius:50%;
+  background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.4);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:all .3s;
+  animation:floatIn .8s ease forwards 2.5s;opacity:0;
+}
+@keyframes floatIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.float-wa:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 30px rgba(37,211,102,.5);}
+.float-wa svg{width:26px;height:26px;}
+
+.float-book{
+  position:fixed;bottom:2rem;right:5.5rem;z-index:400;
+  background:var(--lime);color:var(--black);
+  font-family:'Syne',sans-serif;font-size:.75rem;font-weight:800;
+  letter-spacing:.06em;border-radius:50px;padding:.7rem 1.3rem;
+  text-decoration:none;transition:all .3s;
+  box-shadow:0 4px 20px rgba(200,241,53,.4);
+  opacity:0;animation:floatIn .8s ease forwards 2.8s;
+  white-space:nowrap;
+}
+.float-book:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(200,241,53,.55);}
+
+/* ════════════════════════
+   FOOTER
+════════════════════════ */
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);padding:5rem 5vw 2.5rem;}
+.footer-inner{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:4rem;margin-bottom:4rem;
+}
+.f-brand{
+  font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;
+  color:var(--white);letter-spacing:-.03em;margin-bottom:.4rem;
+}
+.f-brand .dot{color:var(--lime);}
+.f-tag{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray3);margin-bottom:1.2rem;display:block;}
+.f-desc{font-size:.8rem;color:var(--gray3);line-height:1.85;}
+.f-col-title{font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.2rem;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.f-links a{font-size:.82rem;color:var(--gray3);text-decoration:none;transition:color .25s;}
+.f-links a:hover{color:var(--lime);}
+.f-contact{font-size:.82rem;color:var(--gray3);line-height:2;}
+.f-contact a{color:var(--gray3);text-decoration:none;transition:color .25s;}
+.f-contact a:hover{color:var(--lime);}
+.f-bottom{
+  max-width:1300px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:1.5rem;font-size:.7rem;color:rgba(255,255,255,.25);
+  flex-wrap:wrap;gap:.7rem;
+}
+.f-legal{display:flex;gap:1.5rem;}
+.f-legal a{color:rgba(255,255,255,.25);text-decoration:none;transition:color .25s;}
+.f-legal a:hover{color:var(--gray3);}
+
+/* ════════════════════════
+   RESPONSIVE
+════════════════════════ */
+@media(max-width:1024px){
+  .hero-inner,.about-grid,.why-grid,.kontakt-grid,.faq-grid{grid-template-columns:1fr;gap:3rem;}
+  .hero-right{display:none;}
+  .l-grid{grid-template-columns:1fr 1fr;}
+  .numbers-inner{grid-template-columns:1fr 1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .galerie-grid{columns:3;}
+}
+@media(max-width:768px){
+  nav{padding:1rem 5vw;}
+  .nav-links{display:none;}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(8,8,8,.97);backdrop-filter:blur(20px);
+    padding:1.5rem 5vw;gap:1.2rem;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .ham{display:flex;}
+  body{cursor:auto;}
+  #cur,#cur-ring{display:none;}
+  .sec{padding:5rem 5vw;}
+  .l-grid{grid-template-columns:1fr;}
+  .galerie-grid{columns:2;}
+  .numbers-inner{grid-template-columns:1fr 1fr;}
+  .hero-actions,.cta-actions{flex-direction:column;align-items:flex-start;}
+  .cta-actions{align-items:center;}
+  .footer-inner{grid-template-columns:1fr;gap:2rem;}
+  .f-bottom{flex-direction:column;text-align:center;}
+  .l-header{grid-template-columns:1fr;}
+  .reviews-header{flex-direction:column;align-items:flex-start;}
+  .rev-card{width:260px;}
+  .float-book{display:none;}
+}
+@media(max-width:480px){
+  .galerie-grid{columns:2;}
+  .numbers-inner{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:1.5rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- PROGRESS BAR -->
+<div id="progress"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">BB<span>.</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-txt">Beauty Salon Linz wird geladen</div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/436776197136" target="_blank" class="float-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<a href="tel:+436776197136" class="float-book">Termin buchen</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">BB<span class="dot">.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#ueber">Über uns</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:+436776197136" class="nav-cta-btn">Termin buchen</a></li>
+  </ul>
+  <div class="ham" id="ham"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span class="badge-txt">Premium Beauty Salon · Linz</span>
+      </div>
+      <h1 class="hero-title">
+        Deine Schönheit<br>
+        verdient<br>
+        <span class="lime">Perfektion.</span>
+      </h1>
+      <p class="hero-sub">Premium Beauty Salon in Linz für Haare, Nägel, Wimpern &amp; Make-up — wo jedes Detail zählt und du dich rundum verwöhnen lässt.</p>
+      <div class="hero-actions">
+        <a href="tel:+436776197136" class="btn-lime">
+          <span>Termin buchen</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8H15M8 1L15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#leistungen" class="btn-ghost">Leistungen ansehen</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">⭐ 4,6<span class="c"></span></div>
+          <div class="hero-stat-label">Google Bewertung</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span class="cnt" data-t="46">0</span><span class="c">+</span></div>
+          <div class="hero-stat-label">Bewertungen</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span class="cnt" data-t="4800">0</span><span class="c">+</span></div>
+          <div class="hero-stat-label">Instagram Follower</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span class="cnt" data-t="3">0</span><span class="c"></span></div>
+          <div class="hero-stat-label">Profi-Stylistinnen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-mosaic">
+        <div class="hm-img tall">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="BB Beauty Salon" loading="eager">
+          <div class="hm-overlay"></div>
+          <div class="hm-label">Haare</div>
+        </div>
+        <div class="hm-img">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Nägel" loading="eager">
+          <div class="hm-overlay"></div>
+          <div class="hm-label">Nägel</div>
+        </div>
+        <div class="hm-img">
+          <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400&q=80" alt="Make-up" loading="eager">
+          <div class="hm-overlay"></div>
+          <div class="hm-label">Make-up</div>
+        </div>
+      </div>
+      <div class="hero-float-badge">
+        <div class="hfb-stars">★★★★★</div>
+        <div class="hfb-val">4,6 / 5</div>
+        <div class="hfb-label">Google Bewertung</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-ind">
+    <div class="scroll-pill"><div class="scroll-dot"></div></div>
+    <span class="scroll-lbl">Entdecken</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Haare</span><span class="sep">✦</span>
+    <span>Nägel</span><span class="sep">✦</span>
+    <span>Make-up</span><span class="sep">✦</span>
+    <span>Wimpern</span><span class="sep">✦</span>
+    <span>Augenbrauen</span><span class="sep">✦</span>
+    <span>Balayage</span><span class="sep">✦</span>
+    <span>Colorationen</span><span class="sep">✦</span>
+    <span>Beauty</span><span class="sep">✦</span>
+    <span>Linz</span><span class="sep">✦</span>
+    <span>Haare</span><span class="sep">✦</span>
+    <span>Nägel</span><span class="sep">✦</span>
+    <span>Make-up</span><span class="sep">✦</span>
+    <span>Wimpern</span><span class="sep">✦</span>
+    <span>Augenbrauen</span><span class="sep">✦</span>
+    <span>Balayage</span><span class="sep">✦</span>
+    <span>Colorationen</span><span class="sep">✦</span>
+    <span>Beauty</span><span class="sep">✦</span>
+    <span>Linz</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="sec leistungen-sec">
+  <div class="sec-inner">
+    <div class="l-header">
+      <div class="rv">
+        <p class="sec-tag">Unsere Leistungen</p>
+        <h2 class="sec-title">Alles für deine<br><em>Schönheit</em></h2>
+      </div>
+      <div class="rv" style="transition-delay:.1s">
+        <p class="sec-body">Trendige Techniken, exklusive Produkte und erfahrene Stylistinnen — für ein Ergebnis, das begeistert und Selbstvertrauen schenkt.</p>
+      </div>
+    </div>
+    <div class="l-grid">
+      <div class="l-card rv">
+        <span class="l-emoji">✂️</span>
+        <div class="l-name">Haarschnitt & Styling</div>
+        <div class="l-desc">Präzise Schnitte und Blow-dry-Styling, das zu deinem Gesicht, deinem Stil und deiner Persönlichkeit passt.</div>
+        <div class="l-tags"><span class="l-tag">Damen</span><span class="l-tag">Herren</span><span class="l-tag">Blow-dry</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="l-card rv" style="transition-delay:.07s">
+        <span class="l-emoji">🎨</span>
+        <div class="l-name">Colorationen & Balayage</div>
+        <div class="l-desc">Vollfarbe, Highlights, Ombre oder Balayage — mit modernsten Techniken für natürliches oder mutiges Ergebnis.</div>
+        <div class="l-tags"><span class="l-tag">Balayage</span><span class="l-tag">Highlights</span><span class="l-tag">Vollfarbe</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="l-card rv" style="transition-delay:.14s">
+        <span class="l-emoji">💅</span>
+        <div class="l-name">Nägel & Maniküre</div>
+        <div class="l-desc">Gel, Shellac, Acryl oder klassisch — makellose Nägel in jedem Design und jeder Länge.</div>
+        <div class="l-tags"><span class="l-tag">Gelnägel</span><span class="l-tag">Shellac</span><span class="l-tag">Design</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="l-card rv">
+        <span class="l-emoji">👁️</span>
+        <div class="l-name">Wimpern & Augenbrauen</div>
+        <div class="l-desc">Wimpernlifting, -färben, Laminierung und Microblading — für einen Blick der überwältigt.</div>
+        <div class="l-tags"><span class="l-tag">Lifting</span><span class="l-tag">Laminierung</span><span class="l-tag">Microblading</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="l-card rv" style="transition-delay:.07s">
+        <span class="l-emoji">💄</span>
+        <div class="l-name">Make-up</div>
+        <div class="l-desc">Tages-Make-up, Abend-Look oder Braut-Make-up — professionell und langanhaltend für deinen besonderen Moment.</div>
+        <div class="l-tags"><span class="l-tag">Braut</span><span class="l-tag">Abend</span><span class="l-tag">Shooting</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="l-card rv" style="transition-delay:.14s">
+        <span class="l-emoji">✨</span>
+        <div class="l-name">Haarverlängerung</div>
+        <div class="l-desc">Extensions für mehr Länge und Volumen — natürlich angebracht, schonend für dein eigenes Haar.</div>
+        <div class="l-tags"><span class="l-tag">Extensions</span><span class="l-tag">Keratin</span><span class="l-tag">Tape-In</span></div>
+        <a href="#kontakt" class="l-more">Termin buchen <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6H11M6 1L11 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" class="sec galerie-sec">
+  <div class="sec-inner">
+    <div class="galerie-header">
+      <div class="rv">
+        <p class="sec-tag">Portfolio</p>
+        <h2 class="sec-title">Unsere <em>Arbeiten</em></h2>
+      </div>
+      <div class="rv rvr">
+        <a href="https://www.instagram.com/bb_linz" target="_blank" class="btn-ghost" style="display:inline-flex;align-items:center;gap:.5rem;">
+          @bb_linz auf Instagram
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="galerie-grid rv">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75" alt="Hairstyle" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Coloration</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=75" alt="Nägel" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Nägel</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=75" alt="Salon" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Salon</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=75" alt="Balayage" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Balayage</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400&q=75" alt="Make-up" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Make-up</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=75" alt="Wimpern" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Wimpern</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=400&q=75" alt="Augenbrauen" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Augenbrauen</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1527799820374-87036471c7b5?w=400&q=75" alt="Haare" loading="lazy"><div class="g-item-overlay"><span class="g-item-label">Styling</span></div></div>
+    </div>
+    <div class="galerie-more rv">
+      <a href="https://www.instagram.com/bb_linz" target="_blank" class="btn-ghost" style="display:inline-flex;align-items:center;gap:.5rem;">Mehr auf Instagram ansehen <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="ueber" class="sec about-sec">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap rv">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80" alt="BB Beauty Team Linz" loading="lazy">
+        </div>
+        <div class="about-img-badge">
+          <div class="aib-val">4.800<span style="font-size:1.2rem">+</span></div>
+          <div class="aib-lbl">Follower on Instagram</div>
+        </div>
+      </div>
+      <div class="rv rvr" style="transition-delay:.15s">
+        <p class="sec-tag">Über uns</p>
+        <h2 class="sec-title">Schönheit mit<br><em>Leidenschaft</em></h2>
+        <p class="sec-body" style="margin-bottom:1.5rem">Wir sind ein eingespieltes Team leidenschaftlicher Beauty-Expertinnen in Linz — mit einem klaren Ziel: jede Kundin strahlend und selbstbewusst aus dem Salon zu entlassen.</p>
+        <p class="sec-body">Modernste Techniken, exklusive Produkte und persönliche Beratung machen jeden Besuch bei BB zu einem echten Wohlfühl-Erlebnis.</p>
+        <ul class="about-features">
+          <li>Erfahrene Profi-Stylistinnen</li>
+          <li>Modernste Techniken & Produkte</li>
+          <li>Individuelle, persönliche Beratung</li>
+          <li>4,6★ Google Bewertung · 46+ Rezensionen</li>
+          <li>4.800+ begeisterte Instagram-Follower</li>
+        </ul>
+        <div style="margin-top:2.5rem">
+          <a href="#kontakt" class="btn-lime">Termin vereinbaren</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-sec">
+  <div class="numbers-inner">
+    <div class="num-block rv">
+      <div class="num-val"><span class="cnt" data-t="4800">0</span>+</div>
+      <div class="num-label">Instagram Follower</div>
+    </div>
+    <div class="num-block rv" style="transition-delay:.08s">
+      <div class="num-val"><span class="cnt" data-t="46">0</span>+</div>
+      <div class="num-label">Google Bewertungen</div>
+    </div>
+    <div class="num-block rv" style="transition-delay:.16s">
+      <div class="num-val"><span class="cnt" data-t="300">0</span>+</div>
+      <div class="num-label">Beauty Behandlungen</div>
+    </div>
+    <div class="num-block rv" style="transition-delay:.24s">
+      <div class="num-val">100%</div>
+      <div class="num-label">Leidenschaft</div>
+    </div>
+  </div>
+</div>
+
+<!-- BEWERTUNGEN -->
+<section id="bewertungen" class="reviews-sec">
+  <div class="reviews-header">
+    <div class="rv">
+      <p class="sec-tag">Kundenstimmen</p>
+      <h2 class="sec-title">Was unsere Kunden<br><em>sagen</em></h2>
+    </div>
+    <div class="reviews-score rv rvr">
+      <div class="reviews-score-big">4,6</div>
+      <div class="reviews-score-stars">★★★★<span style="opacity:.3">★</span></div>
+      <div class="reviews-score-sub">46 Google Bewertungen</div>
+    </div>
+  </div>
+
+  <!-- Row 1 — left -->
+  <div class="rev-marquee-wrap rv">
+    <div class="rev-track rev-track-1">
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:var(--lime);">S</div><div><div class="rev-name">Sophie M.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Absolut begeistert! Meine Haare sehen aus wie frisch vom Laufsteg. Das Team ist so professionell und herzlich — ich komme garantiert wieder."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#8B5CF6;">L</div><div><div class="rev-name">Laura K.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Meine Nägel sind ein Kunstwerk! Noch nie so zufrieden gewesen. Die Stylistin hat sich so viel Zeit genommen und alles perfekt umgesetzt."</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#EC4899;">A</div><div><div class="rev-name">Anna R.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Das Wimpernlifting war der Wahnsinn — endlich sehe ich auch ohne Make-up fantastisch aus. Vielen Dank an das tolle Team!"</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#F59E0B;">M</div><div><div class="rev-name">Maria T.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Balayage perfekt umgesetzt! Habe mich so wohl gefühlt und das Ergebnis ist atemberaubend. Klare Weiterempfehlung!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#10B981;">J</div><div><div class="rev-name">Julia S.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Endlich ein Salon in Linz, der wirklich Qualität liefert. Die Atmosphäre ist traumhaft und das Team absolut kompetent."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#3B82F6;">K</div><div><div class="rev-name">Katharina L.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Braut-Make-up von BB war der Hammer — alle Gäste auf meiner Hochzeit waren begeistert. Danke für diesen perfekten Tag!"</div></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:var(--lime);">S</div><div><div class="rev-name">Sophie M.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Absolut begeistert! Meine Haare sehen aus wie frisch vom Laufsteg. Das Team ist so professionell und herzlich."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#8B5CF6;">L</div><div><div class="rev-name">Laura K.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Meine Nägel sind ein Kunstwerk! Noch nie so zufrieden gewesen."</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#EC4899;">A</div><div><div class="rev-name">Anna R.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Das Wimpernlifting war der Wahnsinn — endlich sehe ich auch ohne Make-up fantastisch aus."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#F59E0B;">M</div><div><div class="rev-name">Maria T.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Balayage perfekt umgesetzt! Das Ergebnis ist atemberaubend."</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#10B981;">J</div><div><div class="rev-name">Julia S.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Endlich ein Salon in Linz, der wirklich Qualität liefert."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#3B82F6;">K</div><div><div class="rev-name">Katharina L.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Braut-Make-up von BB — alle Gäste waren begeistert!"</div></div>
+    </div>
+  </div>
+
+  <!-- Row 2 — right -->
+  <div class="rev-marquee-wrap rv" style="transition-delay:.15s">
+    <div class="rev-track rev-track-2">
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#F97316;">T</div><div><div class="rev-name">Tanja W.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Einfach wow — seit Jahren suche ich nach einem Salon, der meine Haare wirklich versteht. BB ist das perfekte Match!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#6366F1;">N</div><div><div class="rev-name">Nicole B.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Meine Freundinnen können es nicht glauben was BB aus meinen Haaren gemacht hat. 10/10 empfohlen!"</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#14B8A6;">V</div><div><div class="rev-name">Valentina C.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Gelnägel die 4 Wochen perfekt halten? Bei BB ist das Realität. Immer top, immer freundlich!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#DC2626;">R</div><div><div class="rev-name">Renata H.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Augenbrauen laminieren lassen und bin seitdem ein neuer Mensch! Das Team ist einfach unglaublich talentiert."</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:var(--lime);color:var(--black);">P</div><div><div class="rev-name">Patricia M.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Habe für meinen Geburtstag Make-up machen lassen — das beste Geschenk an mich selbst! Perfekt in Szene gesetzt."</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#7C3AED;">D</div><div><div class="rev-name">Diana F.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Extensions von BB — qualitativ wie aus einem Hochglanzmagazin. Super Ergebnis, super Team!"</div></div>
+      <!-- Duplicate -->
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#F97316;">T</div><div><div class="rev-name">Tanja W.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Seit Jahren suche ich nach einem Salon der meine Haare wirklich versteht. BB ist perfekt!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#6366F1;">N</div><div><div class="rev-name">Nicole B.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Meine Freundinnen können es nicht glauben was BB aus meinen Haaren gemacht hat!"</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:#14B8A6;">V</div><div><div class="rev-name">Valentina C.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Gelnägel die 4 Wochen perfekt halten. Bei BB ist das Realität!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#DC2626;">R</div><div><div class="rev-name">Renata H.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Augenbrauen laminieren lassen und bin seitdem ein neuer Mensch!"</div></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-avatar" style="background:var(--lime);color:var(--black);">P</div><div><div class="rev-name">Patricia M.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Das beste Geschenk an mich selbst — Make-up von BB für meinen Geburtstag!"</div></div>
+      <div class="rev-card featured"><div class="rev-top"><div class="rev-avatar" style="background:#7C3AED;">D</div><div><div class="rev-name">Diana F.</div><div class="rev-stars">★★★★★</div></div><span class="rev-src g">Google</span></div><div class="rev-text">„Extensions von BB — qualitativ wie aus einem Hochglanzmagazin!"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec why-sec">
+  <div class="sec-inner">
+    <div class="why-grid">
+      <div>
+        <div class="rv">
+          <p class="sec-tag">Warum BB</p>
+          <h2 class="sec-title">Warum du uns<br><em>lieben wirst</em></h2>
+        </div>
+        <div class="why-timeline">
+          <div class="wt-item rv">
+            <div class="wt-dot"></div>
+            <div class="wt-title">Erfahrene Profi-Stylistinnen</div>
+            <div class="wt-body">Unser Team hat jahrelange Erfahrung in den neuesten Beauty-Techniken — du bist immer in den besten Händen.</div>
+          </div>
+          <div class="wt-item rv" style="transition-delay:.1s">
+            <div class="wt-dot"></div>
+            <div class="wt-title">Premium Produkte</div>
+            <div class="wt-body">Wir arbeiten ausschließlich mit hochwertigen Produkten führender Marken — für perfekte und langanhaltende Ergebnisse.</div>
+          </div>
+          <div class="wt-item rv" style="transition-delay:.2s">
+            <div class="wt-dot"></div>
+            <div class="wt-title">Modernste Techniken</div>
+            <div class="wt-body">Ständige Weiterbildung hält uns immer auf dem neuesten Stand — von Balayage bis Microblading.</div>
+          </div>
+          <div class="wt-item rv" style="transition-delay:.3s">
+            <div class="wt-dot"></div>
+            <div class="wt-title">Persönliche Beratung</div>
+            <div class="wt-body">Wir nehmen uns Zeit für dich — individuelle Beratung, die wirklich zu dir und deinem Lifestyle passt.</div>
+          </div>
+          <div class="wt-item rv" style="transition-delay:.4s">
+            <div class="wt-dot"></div>
+            <div class="wt-title">Perfekte Ergebnisse</div>
+            <div class="wt-body">4,6 Sterne auf Google sprechen für sich — unsere Kunden verlassen den Salon immer strahlend glücklich.</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual rv rvr">
+        <div class="why-stats-grid">
+          <div class="ws-card">
+            <div class="ws-num"><span class="cnt" data-t="4800">0</span><span class="c">+</span></div>
+            <div class="ws-lbl">Instagram Follower</div>
+          </div>
+          <div class="ws-card">
+            <div class="ws-num">4,6<span class="c">★</span></div>
+            <div class="ws-lbl">Google Rating</div>
+          </div>
+          <div class="ws-card">
+            <div class="ws-num"><span class="cnt" data-t="46">0</span><span class="c">+</span></div>
+            <div class="ws-lbl">Bewertungen</div>
+          </div>
+          <div class="ws-card">
+            <div class="ws-num">100<span class="c">%</span></div>
+            <div class="ws-lbl">Leidenschaft</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.5rem;background:rgba(200,241,53,.05);border-radius:16px;border-left:2px solid var(--lime);">
+          <div style="font-size:.88rem;font-style:italic;color:rgba(255,255,255,.65);line-height:1.7;">"Jede Frau verdient es, sich in ihrer Schönheit zu fühlen — das ist unsere Mission bei BB."</div>
+          <div style="font-size:.65rem;color:var(--gray3);margin-top:.6rem;letter-spacing:.05em;">— BB Beauty Team, Linz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec faq-sec">
+  <div class="sec-inner">
+    <div class="faq-grid">
+      <div class="rv">
+        <p class="sec-tag">FAQ</p>
+        <h2 class="sec-title">Häufige<br><em>Fragen</em></h2>
+        <p class="sec-body" style="margin-top:1rem;">Noch eine andere Frage? Ruf uns einfach an oder schreib uns auf Instagram.</p>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem;">
+          <a href="tel:+436776197136" class="btn-lime" style="display:inline-flex;width:fit-content;">Jetzt anrufen</a>
+          <a href="https://www.instagram.com/bb_linz" target="_blank" class="btn-ghost" style="display:inline-flex;width:fit-content;">@bb_linz</a>
+        </div>
+      </div>
+      <div class="faq-list rv" style="transition-delay:.15s">
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Wie buche ich einen Termin?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Ruf uns unter +43 677 61971365 an oder schreib uns auf Instagram @bb_linz — wir finden sofort einen passenden Termin für dich.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Wie lange dauert ein Balayage-Termin?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Ein vollständiger Balayage inkl. Schnitt und Styling dauert in der Regel 3–4 Stunden, abhängig von Haarlänge und gewünschtem Ergebnis.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Welche Produkte verwendet ihr?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Wir arbeiten ausschließlich mit hochwertigen Produkten führender Marken — für optimale Ergebnisse und schonende Behandlung.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Kann ich ein Geschenk-Gutschein kaufen?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Ja! Gutscheine sind das perfekte Geschenk. Ruf uns an oder komm direkt in den Salon — wir erstellen dir einen persönlichen Gutschein.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Wie lange halten Gelnägel?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Unsere Gelnägel halten in der Regel 3–4 Wochen. Mit richtiger Pflege noch länger — wir beraten dich gerne zur optimalen Nachsorge.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-q-txt">Bietet ihr Braut-Pakete an?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a">Ja! Wir bieten spezielle Braut-Pakete für Haare und Make-up an — inkl. Probetermin. Kontaktiere uns für ein individuelles Angebot.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="sec kontakt-sec">
+  <div class="sec-inner">
+    <div class="kontakt-grid">
+      <div>
+        <div class="rv">
+          <p class="sec-tag">Kontakt</p>
+          <h2 class="sec-title">Schreib oder<br>ruf uns <em>an</em></h2>
+        </div>
+        <div class="k-info">
+          <a href="tel:+436776197136" class="k-card rv">
+            <div class="k-icon">📞</div>
+            <div><div class="k-lbl">Telefon & WhatsApp</div><div class="k-val">+43 677 61971365</div></div>
+          </a>
+          <a href="https://www.instagram.com/bb_linz" target="_blank" class="k-card rv" style="transition-delay:.08s">
+            <div class="k-icon">📸</div>
+            <div><div class="k-lbl">Instagram</div><div class="k-val">@bb_linz</div></div>
+          </a>
+          <div class="k-card rv" style="transition-delay:.16s;cursor:default;">
+            <div class="k-icon">📍</div>
+            <div><div class="k-lbl">Standort</div><div class="k-val">Linz, Österreich</div></div>
+          </div>
+          <div class="k-card rv" style="transition-delay:.24s;cursor:default;">
+            <div class="k-icon">🕐</div>
+            <div><div class="k-lbl">Öffnungszeiten</div><div class="k-val">Mo–Sa 09:00–19:00</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr" style="transition-delay:.15s">
+        <div class="k-form">
+          <div class="k-form-title">Termin anfragen</div>
+          <div class="f-row">
+            <div class="f-grp"><label>Vorname</label><input type="text" class="f-input" placeholder="Dein Name"></div>
+            <div class="f-grp"><label>Telefon</label><input type="tel" class="f-input" placeholder="+43 ..."></div>
+          </div>
+          <div class="f-grp"><label>Gewünschte Leistung</label><input type="text" class="f-input" placeholder="z.B. Balayage, Nägel, Make-up..."></div>
+          <div class="f-grp"><label>Wunschtermin</label><input type="text" class="f-input" placeholder="z.B. Mo Nachmittag, Di Vormittag..."></div>
+          <div class="f-grp"><label>Nachricht (optional)</label><textarea class="f-input" placeholder="Weitere Infos oder Wünsche..."></textarea></div>
+          <button class="f-submit" onclick="this.textContent='✓ Anfrage gesendet!';this.style.background='var(--lime)';setTimeout(()=>this.textContent='Termin anfragen →',3000)">Termin anfragen →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec">
+  <div class="cta-inner rv">
+    <p class="sec-tag" style="justify-content:center;color:var(--black);">Bereit?</p>
+    <h2 class="cta-title">Dein nächster<br>Termin wartet.</h2>
+    <p class="cta-sub">Ruf uns an, schreib auf Instagram oder füll das Formular aus — wir melden uns sofort.</p>
+    <div class="cta-actions">
+      <a href="tel:+436776197136" class="btn-black">📞 Jetzt anrufen</a>
+      <a href="https://www.instagram.com/bb_linz" target="_blank" class="btn-outline-dark">@bb_linz</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-brand">BB<span class="dot">.</span></div>
+      <span class="f-tag">Beauty Salon · Linz</span>
+      <p class="f-desc">Premium Beauty Salon in Linz für Haare, Nägel, Wimpern & Make-up. 4,6★ Google Bewertung · 4.800+ Instagram Follower.</p>
+    </div>
+    <div>
+      <div class="f-col-title">Navigation</div>
+      <ul class="f-links">
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#ueber">Über uns</a></li>
+        <li><a href="#bewertungen">Bewertungen</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Leistungen</div>
+      <ul class="f-links">
+        <li><a href="#leistungen">Haarschnitt & Styling</a></li>
+        <li><a href="#leistungen">Colorationen & Balayage</a></li>
+        <li><a href="#leistungen">Nägel & Maniküre</a></li>
+        <li><a href="#leistungen">Wimpern & Augenbrauen</a></li>
+        <li><a href="#leistungen">Make-up</a></li>
+        <li><a href="#leistungen">Haarverlängerung</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Kontakt</div>
+      <div class="f-contact">
+        <a href="tel:+436776197136">+43 677 61971365</a><br>
+        <a href="https://www.instagram.com/bb_linz" target="_blank">@bb_linz</a><br>
+        Linz, Österreich<br><br>
+        Mo – Sa: 09:00 – 19:00
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 BB Beauty Salon Linz · Alle Rechte vorbehalten</span>
+    <div class="f-legal">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('out'),1800);
+});
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur');
+const ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(window.innerWidth>768){
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    cur.style.left=mx+'px';cur.style.top=my+'px';
+  });
+  (function loop(){
+    rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+    ring.style.left=(rx-20)+'px';ring.style.top=(ry-20)+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.faq-q,.l-card,.rev-card,.g-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+  });
+}
+
+/* ── PROGRESS BAR ── */
+window.addEventListener('scroll',()=>{
+  const el=document.getElementById('progress');
+  const h=document.documentElement;
+  const pct=(h.scrollTop||document.body.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  el.style.width=pct+'%';
+});
+
+/* ── NAV ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>80));
+const ham=document.getElementById('ham');
+const nl=document.getElementById('navLinks');
+ham.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.rv,.rvl,.rvr,.rvs').forEach(el=>obs.observe(el));
+
+/* ── COUNTERS ── */
+function animCnt(el){
+  const t=parseInt(el.dataset.t);
+  const dur=2000;const s=performance.now();
+  function step(n){
+    const p=Math.min((n-s)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*t).toLocaleString('de-AT');
+    if(p<1)requestAnimationFrame(step);
+  }requestAnimationFrame(step);
+}
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.cnt').forEach(animCnt);
+      cobs.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.hero-stats,.numbers-inner,.why-stats-grid').forEach(el=>cobs.observe(el));
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+
+/* ── TILT on LEISTUNGEN CARDS ── */
+document.querySelectorAll('.l-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-6px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;
+    card.style.transformOrigin='center center';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';card.style.transformOrigin='';
+  });
+});
+
+/* ── PARALLAX HERO ORBS ── */
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  document.querySelectorAll('.hero-orb').forEach((o,i)=>{
+    o.style.transform=`translateY(${sy*(i===0?.15:.1)}px)`;
+  });
+});
+</script>
+</body>
+</html>
